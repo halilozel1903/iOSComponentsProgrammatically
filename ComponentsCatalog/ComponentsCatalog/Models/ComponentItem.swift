@@ -51,7 +51,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "button",
             title: "UIButton",
-            subtitle: "Configuration, menus and async actions",
+            subtitle: "Configuration, haptics and menus",
             symbolName: "hand.tap.fill",
             accessibilityHint: "Opens the button configuration demo"
         ) { ButtonPreviewViewController() },
@@ -72,7 +72,7 @@ enum ComponentCatalog {
         ComponentItem(
             id: "segmented",
             title: "UISegmentedControl",
-            subtitle: "Single selection with SF Symbol segments",
+            subtitle: "One choice out of a few",
             symbolName: "square.split.1x2",
             accessibilityHint: "Opens the segmented control demo"
         ) { SegmentedControlDemoViewController() },
@@ -89,7 +89,42 @@ enum ComponentCatalog {
             subtitle: "Borderless fields, placeholders and validation",
             symbolName: "character.cursor.ibeam",
             accessibilityHint: "Opens the text field demo"
-        ) { TextFieldDemoViewController() }
+        ) { TextFieldDemoViewController() },
+        ComponentItem(
+            id: "textview",
+            title: "UITextView",
+            subtitle: "Several lines, with a character limit",
+            symbolName: "text.alignleft",
+            accessibilityHint: "Opens the text view demo"
+        ) { TextViewDemoViewController() },
+        ComponentItem(
+            id: "datepicker",
+            title: "UIDatePicker",
+            subtitle: "A date in the future, and how far away it is",
+            symbolName: "calendar",
+            accessibilityHint: "Opens the date picker demo"
+        ) { DatePickerDemoViewController() },
+        ComponentItem(
+            id: "stepper",
+            title: "UIStepper",
+            subtitle: "Small steps between two limits",
+            symbolName: "plus.forwardslash.minus",
+            accessibilityHint: "Opens the stepper demo"
+        ) { StepperDemoViewController() },
+        ComponentItem(
+            id: "pagecontrol",
+            title: "UIPageControl",
+            subtitle: "Pages in a scroll view, and the dots below",
+            symbolName: "ellipsis",
+            accessibilityHint: "Opens the page control demo"
+        ) { PageControlDemoViewController() },
+        ComponentItem(
+            id: "alert",
+            title: "UIAlertController",
+            subtitle: "Alerts and action sheets",
+            symbolName: "exclamationmark.bubble",
+            accessibilityHint: "Opens the alert demo"
+        ) { AlertDemoViewController() }
     ]
 
     static func filtered(matching query: String) -> [ComponentItem] {

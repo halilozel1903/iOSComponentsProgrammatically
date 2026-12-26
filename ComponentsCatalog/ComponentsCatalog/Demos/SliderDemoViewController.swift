@@ -12,7 +12,6 @@ final class SliderDemoViewController: UIViewController {
         label.adjustsFontForContentSizeCategory = true
         label.textAlignment = .center
         label.text = "50%"
-        label.accessibilityLabel = "Slider value"
         return label
     }()
 
@@ -51,6 +50,5 @@ final class SliderDemoViewController: UIViewController {
     private func updateValue(_ rawValue: Float) {
         let rounded = Int(rawValue.rounded())
         valueLabel.text = "\(rounded)%"
-        valueLabel.accessibilityValue = "\(rounded) percent"
     }
 }

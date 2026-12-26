@@ -24,6 +24,7 @@ final class SegmentedControlDemoViewController: UIViewController {
             [.font: UIFont.preferredFont(forTextStyle: .footnote)],
             for: .normal
         )
+        control.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
         control.addAction(
             UIAction { [weak self] action in
                 guard let control = action.sender as? UISegmentedControl else { return }

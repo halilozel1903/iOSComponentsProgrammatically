@@ -45,3 +45,6 @@ fastlane/test_output
 iOSInjectionProject/
 *.gcno
 *.profraw
+/screenshots/
+/build/
+/.github/ui-tests/UITests.xcodeproj/

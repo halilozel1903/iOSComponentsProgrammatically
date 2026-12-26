@@ -13,7 +13,6 @@ final class SwitchDemoViewController: UIViewController {
         label.textAlignment = .center
         label.numberOfLines = 0
         label.text = "Notifications are off"
-        label.accessibilityLabel = "Notification status"
         return label
     }()
 
