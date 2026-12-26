@@ -27,12 +27,12 @@ for app in LabelProgrammatically ButtonProgrammatically; do
     -derivedDataPath "build/$app" CODE_SIGNING_ALLOWED=NO -quiet
   xcrun simctl install "$DEVICE" "build/$app/Build/Products/Debug-iphonesimulator/$app.app"
 done
-xcodebuild test -project ComponentsCatalog/ComponentsCatalog.xcodeproj -scheme ComponentsCatalog -destination "id=$DEVICE" \
+xcodebuild test -parallel-testing-enabled NO -project ComponentsCatalog/ComponentsCatalog.xcodeproj -scheme ComponentsCatalog -destination "id=$DEVICE" \
   -derivedDataPath build/app CODE_SIGNING_ALLOWED=NO -quiet
 xcrun simctl install "$DEVICE" build/app/Build/Products/Debug-iphonesimulator/ComponentsCatalog.app
 
 command -v xcodegen > /dev/null || brew install --quiet xcodegen
 (cd .github/ui-tests && xcodegen generate --quiet)
-TEST_RUNNER_SCREENSHOTS="$PWD/screenshots" xcodebuild test \
+TEST_RUNNER_SCREENSHOTS="$PWD/screenshots" xcodebuild test -parallel-testing-enabled NO \
   -project .github/ui-tests/UITests.xcodeproj -scheme UITests -destination "id=$DEVICE" \
   -derivedDataPath build/ui-tests CODE_SIGNING_ALLOWED=NO -quiet
