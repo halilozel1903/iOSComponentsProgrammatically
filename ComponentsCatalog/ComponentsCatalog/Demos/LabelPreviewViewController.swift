@@ -28,7 +28,6 @@ final class LabelPreviewViewController: UIViewController {
         label.layer.cornerRadius = 10
         label.layer.cornerCurve = .continuous
         label.layer.masksToBounds = true
-        label.accessibilityLabel = "Dynamic Type badge"
         return label
     }()
 
@@ -52,7 +51,6 @@ final class LabelPreviewViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         bodyLabel.attributedText = NSAttributedString(Self.makeBodyText())
-        bodyLabel.accessibilityLabel = "Description of programmatic label setup"
         DemoLayout.install(stackView, in: view)
     }
 

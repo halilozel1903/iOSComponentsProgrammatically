@@ -4,77 +4,39 @@ on:
   push:
     branches: [master]
   pull_request:
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build ${{ matrix.example }}
-    # macos-26 defaults to Xcode 26.6 / Swift 6.3 with the iOS 26.5 SDK.
-    # Xcode 27 images are public preview only — stay on stable Xcode 26.6.
-    runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        example: [LabelProgrammatically, ButtonProgrammatically, ComponentsCatalog]
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Select Xcode 26.6 (Swift 6.3)
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app
-
-      - name: Show toolchain versions
-        run: |
-          xcodebuild -version
-          swift --version
-
-      - name: Build
-        run: |
-          xcodebuild build \
-            -project "${{ matrix.example }}/${{ matrix.example }}.xcodeproj" \
-            -scheme "${{ matrix.example }}" \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO
-
-  test:
-    name: Test ComponentsCatalog
-    runs-on: macos-26
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Select Xcode 26.6 (Swift 6.3)
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app
-
-      - name: Build for testing
-        run: |
-          xcodebuild build-for-testing \
-            -project ComponentsCatalog/ComponentsCatalog.xcodeproj \
-            -scheme ComponentsCatalog \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO
-
   lint:
     name: SwiftLint
-    runs-on: macos-26
+    runs-on: ubuntu-latest
+    container: ghcr.io/realm/swiftlint:0.65.1
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - run: swiftlint lint --strict
 
-      - name: Select Xcode 26.6 (Swift 6.3)
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app
+  format:
+    name: swift-format
+    runs-on: ubuntu-latest
+    container: swift:6.4
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift format lint --recursive --strict ComponentsCatalog LabelProgrammatically ButtonProgrammatically
 
-      - name: Install SwiftLint
-        run: brew install swiftlint
-
-      - name: Run SwiftLint
-        run: swiftlint lint --reporter github-actions-logging
-
-      - name: Check formatting
-        run: swift format lint --recursive --strict LabelProgrammatically ButtonProgrammatically ComponentsCatalog
+  launch:
+    name: Unit and UI tests
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/scripts/test.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/

@@ -6,6 +6,8 @@
 import UIKit
 
 final class TextFieldDemoViewController: UIViewController {
+    private static let hint = "Enter an address such as name@example.com."
+
     private var emailLooksValid = false
 
     private let feedbackLabel: UILabel = {
@@ -15,8 +17,7 @@ final class TextFieldDemoViewController: UIViewController {
         label.textColor = .secondaryLabel
         label.textAlignment = .center
         label.numberOfLines = 0
-        label.text = "Enter at least three characters."
-        label.accessibilityLabel = "Validation message"
+        label.text = hint
         return label
     }()
 
@@ -65,8 +66,8 @@ final class TextFieldDemoViewController: UIViewController {
     }
 
     private func validateEmail(_ text: String) {
-        let isValid = text.count >= 3 && text.contains("@")
-        feedbackLabel.text = isValid ? "Looks good." : "Enter at least three characters."
+        let isValid = text.wholeMatch(of: /[^@\s]+@[^@\s]+\.[^@\s]+/) != nil
+        feedbackLabel.text = isValid ? "Looks good." : Self.hint
         feedbackLabel.textColor = isValid ? .systemGreen : .secondaryLabel
         if isValid, !emailLooksValid {
             HapticFeedback.success()

@@ -31,7 +31,6 @@ final class ButtonViewController: UIViewController {
         }
         let button = UIButton(configuration: configuration, primaryAction: action)
         button.titleLabel?.adjustsFontForContentSizeCategory = true
-        button.accessibilityLabel = "Primary action button"
         button.accessibilityHint = "Runs a short async task and updates the title"
         button.configurationUpdateHandler = { [weak self] button in
             guard let self else { return }
@@ -55,7 +54,6 @@ final class ButtonViewController: UIViewController {
         let button = UIButton(configuration: configuration)
         button.showsMenuAsPrimaryAction = true
         button.changesSelectionAsPrimaryAction = true
-        button.accessibilityLabel = "Accent color menu"
         button.menu = makeAccentMenu()
         return button
     }()
