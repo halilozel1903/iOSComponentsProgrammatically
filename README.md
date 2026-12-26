@@ -8,7 +8,9 @@
 
 Twelve UIKit components, built in code: no storyboards, no XIBs, only Swift and Auto Layout. Each one has a short screen of its own that you can read in a minute.
 
-<!-- shots -->
+| The catalog | UIDatePicker | UIPageControl | LabelProgrammatically | ButtonProgrammatically |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/catalog.png" width="220" alt="The catalog"> | <img src="docs/screenshots/date-picker.png" width="220" alt="UIDatePicker"> | <img src="docs/screenshots/page-control.png" width="220" alt="UIPageControl"> | <img src="docs/screenshots/label.png" width="220" alt="LabelProgrammatically"> | <img src="docs/screenshots/button.png" width="220" alt="ButtonProgrammatically"> |
 
 ## The components
 

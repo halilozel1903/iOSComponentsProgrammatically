@@ -88,7 +88,9 @@ final class ComponentsTests: AppTestCase {
     private func show(_ component: String) {
         open(expecting: "UIKit Catalog")
         let row = app.staticTexts[component].firstMatch
-        for _ in 1...4 where !row.isHittable { app.swipeUp() }
+        // The search field floats over the last rows and would take the tap.
+        let end = app.searchFields.firstMatch.frame.minY - 60
+        for _ in 1...4 where !row.isHittable || row.frame.maxY > end { app.swipeUp() }
         row.tap()
         XCTAssertTrue(app.navigationBars[component].waitForExistence(timeout: 10))
     }
